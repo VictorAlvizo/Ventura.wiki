@@ -1,4 +1,3 @@
-# Main
 Main is landing point of the Ventura. Main controls various features regarding the settings of the the window.
 
 ## Window size
