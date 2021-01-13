@@ -18,3 +18,34 @@ Example:
 `AddSound("Grunt", "Audio/GruntNoise.wav", false, 0.3f)`
 Adding a grunt sound that does not loop with it's volume at 30%
 
+## void PlaySound(const std::string& soundName)
+1. Reference name of the sound you want to play
+
+Method must be called to play a sound. If the sound does not exist it will prompt an error indicating so. If the sound given to play is already playing it will restart from the beginning, not doing so would give you the same audio playing at the same time.
+
+Example:
+`PlaySound("Grunt")` Plays the grunt sound
+
+## void Mute(const std::string& soundName)
+1. Reference name of the sound you want to mute
+
+Something important to take note of here, if you just all Mute() with nothing passed in, all the sounds from this sound engine **will be muted**. Same thing will happen if you call Mute(""), passing "" mutes everything. If you give it a valid sound source it will stop the sound. If the source can not be found it will prompt an error message.
+
+Example:
+`Mute()` Mutes everything from the audio class
+`Mute("BackgroundMusic")` Mutes the audio source named background music
+
+## Sound& getSound(const std::string& soundName)
+1. Name of the sound source you want returned
+
+Returns the actual sound struct. The Sound struct has some important variables such as: the volume, loop control, name given to the audio source by the Irrklang library (usually the file path), and most importantly the ISoundSource pointer which gives you greater access to the Irrklang library. Read up on their documentation if you want to take that further.
+
+Example:
+`Sound gruntSound = audioObject.getSound("Grunt");` //Return the sound struct for the grunt sound
+
+## bool isPlaying(const std::string& soundName)
+1. Name of the sound source you want checked
+
+Will return true if the sound is currently playing, false if it's not. Will prompt an error if the sound source could not be found
+
+`if(audioObject.isPlaying("Grunt") == true) { //code }` Run a line of code if the sound is currently playing
