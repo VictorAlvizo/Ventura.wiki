@@ -1,5 +1,8 @@
 Main is landing point of the Ventura and mainly initializes GLFW, GLAD and ImGui. However, Main controls various features regarding the settings of the the window.
 
+## Gravity
+Inital gravity value can be changed through the 3rd parameter in `ventura = new Game(windowWidth, windowHeight, 50.0f);`. By default it's set to 50.0
+
 ## Window size
 By default, the window size will begin at 800x600. If you're not planning on going full screen but wanting to change the default window size the variables `windowWidth` and `windowHeight` must be changed to the desired value.
 Example:
