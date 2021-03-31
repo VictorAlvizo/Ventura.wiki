@@ -27,3 +27,9 @@ If the camera is following an entity, stop following the entity
 
 ## glm::mat4 UpdateView()
 Returns the view matrix to be used by the shaders
+
+## glm::vec2 getPos()
+Returns the camera position
+
+## glm::vec2 getWindowSize()
+Returns the width and height of the window (in vector form (width, height))
